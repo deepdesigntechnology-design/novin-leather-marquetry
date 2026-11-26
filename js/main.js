@@ -94,29 +94,44 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 // One shared public page-view counter for the entire site.
+// CounterAPI returns JSON (not JSONP); use fetch and make exactly one
+// request on pages that contain the counter element.
 (function initSiteCounter() {
-  const namespace = 'deepdesigntechnology-design.github.io';
-  const key = 'site-total';
-  window.updateSiteViewCounter = function (result) {
-    const target = document.querySelector('[data-site-views]');
-    if (!target) return;
-    if (result && typeof result.value !== 'undefined') {
-      target.textContent = Number(result.value).toLocaleString('fa-IR');
-      target.setAttribute('aria-label', 'تعداد بازدید ثبت‌شده: ' + result.value);
-    } else {
+  const target = document.querySelector('[data-site-views]');
+  if (!target) return;
+
+  const endpoint =
+    'https://counterapi.com/api/deepdesigntechnology-design.github.io/view/site-total';
+
+  target.textContent = 'در حال دریافت آمار…';
+
+  fetch(endpoint, {
+    method: 'GET',
+    mode: 'cors',
+    cache: 'no-store',
+    credentials: 'omit'
+  })
+    .then(response => {
+      if (!response.ok) {
+        throw new Error('CounterAPI returned HTTP ' + response.status);
+      }
+      return response.json();
+    })
+    .then(result => {
+      const value = Number(result && result.value);
+      if (!Number.isFinite(value) || value < 0) {
+        throw new Error('Invalid CounterAPI response');
+      }
+      target.textContent = value.toLocaleString('fa-IR');
+      target.setAttribute(
+        'aria-label',
+        'تعداد بازدید ثبت‌شده: ' + value.toLocaleString('fa-IR')
+      );
+    })
+    .catch(error => {
+      console.error('Visitor counter could not be loaded:', error);
       target.textContent = 'فعلاً در دسترس نیست';
-    }
-  };
-  const counterScript = document.createElement('script');
-  counterScript.src = 'https://counterapi.com/api/' +
-    encodeURIComponent(namespace) + '/view/' +
-    encodeURIComponent(key) + '?callback=updateSiteViewCounter';
-  counterScript.async = true;
-  counterScript.onerror = function () {
-    const target = document.querySelector('[data-site-views]');
-    if (target) target.textContent = 'فعلاً در دسترس نیست';
-  };
-  document.head.appendChild(counterScript);
+    });
 })();
 
 // Google Analytics 4

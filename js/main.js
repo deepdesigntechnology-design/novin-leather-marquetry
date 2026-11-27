@@ -140,6 +140,45 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 })();
 
+// Dedicated counter for the encyclopedia landing page.
+// It counts visits to encyclopedia.html only and remains separate
+// from the overall site-wide page-view counter.
+(function initEncyclopediaCounter() {
+  const target = document.querySelector('[data-encyclopedia-views]');
+  if (!target) return;
+
+  const endpoint =
+    'https://counterapi.com/api/deepdesigntechnology-design.github.io/view/encyclopedia-total';
+
+  fetch(endpoint, {
+    method: 'GET',
+    mode: 'cors',
+    cache: 'no-store',
+    credentials: 'omit'
+  })
+    .then(response => {
+      if (!response.ok) {
+        throw new Error('CounterAPI returned HTTP ' + response.status);
+      }
+      return response.json();
+    })
+    .then(result => {
+      const value = Number(result && result.value);
+      if (!Number.isFinite(value) || value < 0) {
+        throw new Error('Invalid encyclopedia counter response');
+      }
+      target.textContent = value.toLocaleString('fa-IR');
+      target.setAttribute(
+        'aria-label',
+        'تعداد بازدید ثبت‌شده از صفحه دانشنامه: ' + value.toLocaleString('fa-IR')
+      );
+    })
+    .catch(error => {
+      console.error('Encyclopedia counter could not be loaded:', error);
+      target.textContent = 'فعلاً در دسترس نیست';
+    });
+})();
+
 // Google Analytics 4
 (function() {
   var script = document.createElement('script');

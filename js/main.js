@@ -94,16 +94,16 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 // One shared public page-view counter for the entire site.
-// CounterAPI returns JSON (not JSONP); use fetch and make exactly one
-// request on pages that contain the counter element.
+// main.js is loaded on every page, so count every page view even though
+// the visible counter is displayed only on the homepage.
 (function initSiteCounter() {
   const target = document.querySelector('[data-site-views]');
-  if (!target) return;
-
   const endpoint =
     'https://counterapi.com/api/deepdesigntechnology-design.github.io/view/site-total';
 
-  target.textContent = 'در حال دریافت آمار…';
+  if (target) {
+    target.textContent = 'در حال دریافت آمار…';
+  }
 
   fetch(endpoint, {
     method: 'GET',
@@ -122,15 +122,21 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!Number.isFinite(value) || value < 0) {
         throw new Error('Invalid CounterAPI response');
       }
-      target.textContent = value.toLocaleString('fa-IR');
-      target.setAttribute(
-        'aria-label',
-        'تعداد بازدید ثبت‌شده: ' + value.toLocaleString('fa-IR')
-      );
+
+      // The API request runs on every page; only the homepage has a display target.
+      if (target) {
+        target.textContent = value.toLocaleString('fa-IR');
+        target.setAttribute(
+          'aria-label',
+          'تعداد بازدید ثبت‌شده: ' + value.toLocaleString('fa-IR')
+        );
+      }
     })
     .catch(error => {
       console.error('Visitor counter could not be loaded:', error);
-      target.textContent = 'فعلاً در دسترس نیست';
+      if (target) {
+        target.textContent = 'فعلاً در دسترس نیست';
+      }
     });
 })();
 

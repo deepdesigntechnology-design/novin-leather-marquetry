@@ -54,7 +54,7 @@
     document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();backdrop.classList.add('open');input.focus();}if(e.key==='Escape')backdrop.classList.remove('open');});
   };
   const enhanceLessons = () => {
-    const main=document.querySelector('main');if(!main)return;
+    const main=document.querySelector('main');if(!main||!main.querySelector('.content-block'))return;
     const progress=document.createElement('div');progress.className='lx-progress';progress.innerHTML='<span></span>';document.body.appendChild(progress);
     const update=()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.firstElementChild.style.width=(max>0?Math.min(100,scrollY/max*100):0)+'%';};
     addEventListener('scroll',update,{passive:true});update();

@@ -45,3 +45,18 @@ h1,h2,.section-title{font-weight:800}
 @media(max-width:900px){.lx-search-trigger{margin-inline-start:auto}.lx-tools{top:64px}.lx-toc{margin-inline:-.2rem}}
 @media(max-width:560px){.lx-search-trigger{padding:.52rem .7rem}.lx-search-trigger kbd{display:none}.lx-search-backdrop{padding:5vh .6rem}.lx-search-dialog{max-height:88vh}.lx-tools{gap:.3rem}.lx-tools button{font-size:.76rem;padding:.4rem .55rem}}
 @media(prefers-reduced-motion:reduce){.lx-search-result,.lx-tools button{transition:none!important}}
+
+/* Visual lesson components: process steps, tables, media and key-point callouts */
+.lx-lesson-section ol{counter-reset:lx-step;list-style:none;margin:1.2rem 0;padding:0;display:grid;gap:.7rem}
+.lx-lesson-section ol>li{counter-increment:lx-step;position:relative;padding:.85rem 3.2rem .85rem 1rem;background:linear-gradient(110deg,#fffdf9,#f7efdf);border:1px solid #e6d8bf;border-radius:13px;color:#60482f;box-shadow:0 5px 16px #2e1c1208}
+.lx-lesson-section ol>li::before{content:counter(lx-step, persian);position:absolute;right:.8rem;top:.72rem;width:1.8rem;height:1.8rem;display:grid;place-items:center;border-radius:50%;background:#4a2f1c;color:#f0d98a;font:700 .88rem var(--lx-naskh)}
+.lx-lesson-section ul{padding-right:1.3rem}
+.lx-lesson-section li::marker{color:#a88b2e}
+.lx-lesson-section table{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;border:1px solid #dfd0b6;border-radius:13px;margin:1.2rem 0;background:#fffdf9}
+.lx-lesson-section th{background:#3a2618;color:#f7e9c9;font-family:var(--lx-naskh);font-weight:700}
+.lx-lesson-section th,.lx-lesson-section td{padding:.75rem .85rem;border-bottom:1px solid #eee3d2;text-align:right}
+.lx-lesson-section tr:last-child td{border-bottom:0}
+.lx-lesson-section img{max-width:100%;height:auto;border-radius:14px;box-shadow:0 12px 30px #2e1c1218;cursor:zoom-in}
+.lx-lesson-section h3{margin-top:1.35rem;color:#765323;font-size:1.12rem}
+.lx-note{position:relative}
+.lx-note::before{content:'✦';position:absolute;right:-.55rem;top:-.7rem;width:1.35rem;height:1.35rem;display:grid;place-items:center;border-radius:50%;background:#c9a227;color:#21140c;font-size:.7rem}

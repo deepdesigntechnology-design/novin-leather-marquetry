@@ -71,6 +71,7 @@
       if(b.dataset.action==='font-down')document.body.classList.toggle('lx-reading-compact');
       if(b.dataset.action==='reading')document.body.classList.toggle('lx-reading-large');
     });
+    main.querySelectorAll('.content-block p').forEach(p=>{if(/^(نکته|توجه|یادآوری|هشدار|نکته مهم)[:：\s]/.test(p.textContent.trim()))p.classList.add('lx-note');});
     main.querySelectorAll('.content-block').forEach((block,i)=>{
       const heading=[...block.children].find(el=>/^H[23]$/.test(el.tagName));if(!heading||block.dataset.lxEnhanced)return;
       block.dataset.lxEnhanced='true';block.classList.add('lx-lesson-section');
@@ -79,6 +80,16 @@
       const toggle=document.createElement('button');toggle.type='button';toggle.className='lx-section-toggle';toggle.textContent='جمع‌کردن این بخش';toggle.setAttribute('aria-expanded','true');
       toggle.addEventListener('click',()=>{const expanded=toggle.getAttribute('aria-expanded')==='true';toggle.setAttribute('aria-expanded',String(!expanded));body.hidden=expanded;toggle.textContent=expanded?'گشودن محتوای این بخش':'جمع‌کردن این بخش';});
       heading.after(toggle);toggle.after(body);
+    });
+    const lightbox=document.createElement('div');lightbox.className='lx-lightbox';lightbox.hidden=true;
+    lightbox.innerHTML='<button type="button" aria-label="بستن تصویر">×</button><img alt="">';document.body.appendChild(lightbox);
+    const closeImage=()=>{lightbox.hidden=true;lightbox.querySelector('img').src='';};
+    lightbox.addEventListener('click',e=>{if(e.target===lightbox||e.target.tagName==='BUTTON')closeImage();});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')closeImage();});
+    main.querySelectorAll('.content-block img').forEach(img=>{
+      img.tabIndex=0;img.setAttribute('role','button');img.setAttribute('aria-label','نمایش بزرگ تصویر: '+(img.alt||'تصویر آموزشی'));
+      const openImage=()=>{lightbox.querySelector('img').src=img.currentSrc||img.src;lightbox.querySelector('img').alt=img.alt||'';lightbox.hidden=false;};
+      img.addEventListener('click',openImage);img.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openImage();}});
     });
   };
   document.addEventListener('DOMContentLoaded',()=>{addStyles();makeSearch();enhanceLessons();});
